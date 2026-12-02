@@ -440,7 +440,9 @@ window.addEventListener("message", event => {
 
   const iframe = $("orderFrame");
 
-  if (event.source !== iframe.contentWindow) return;
+  console.log("Order response received:", event.origin, event.data);
+   
+   if (event.source !== iframe.contentWindow) return;
 
   if (!event.data ||
       event.data.type !== "STORE_ORDER_RESULT") return;
