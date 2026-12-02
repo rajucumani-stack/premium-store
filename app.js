@@ -435,18 +435,22 @@ $("checkoutForm").addEventListener("submit", event => {
 
 
 
+
 /* RECEIVE APPS SCRIPT RESPONSE */
 
 window.addEventListener("message", event => {
 
-  console.log("Order response:", event.origin, event.data);
+  console.log("NEW ORDER LISTENER:", event.data);
 
   if (!event.data ||
       event.data.type !== "STORE_ORDER_RESULT") return;
 
   const result = event.data.data;
 
-  if (!result || typeof result.success !== "boolean") return;
+  if (!result || typeof result.success !== "boolean") {
+    console.error("Invalid order response:", result);
+    return;
+  }
 
   $("placeOrder").disabled = false;
   $("placeOrder").textContent = "Place Order";
@@ -460,6 +464,7 @@ window.addEventListener("message", event => {
   showOrderSuccess(result);
 
 });
+
 
 
 
