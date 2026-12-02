@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Discover premium products at our online store.">
+    <title>Premium Store | Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="#">PREMIUM<span>STORE.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+    <button id="cartButton" class="cart-button">
+        Bag (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">THE PREMIUM COLLECTION</p>
+        <h1>Style Meets<br>Excellence.</h1>
+        <p>Discover thoughtfully selected products for your everyday lifestyle.</p>
+        <a href="#shop" class="primary-button">Explore Collection</a>
+    </div>
+</section>
+
+<main class="container" id="shop">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2>Our Products</h2>
+        </div>
+        <span id="productCount"></span>
+    </div>
+
+    <div class="toolbar">
+        <input id="searchInput" placeholder="Search products...">
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div id="productsGrid" class="products-grid">
+        <p>Loading products...</p>
+    </div>
+
+</main>
+
+<aside id="cartPanel" class="cart-panel">
+
+    <div class="cart-header">
+        <h2>Your Shopping Bag</h2>
+        <button id="closeCart">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-footer">
+        <h3>Total: ₹<span id="cartTotal">0</span></h3>
+        <button id="checkoutButton" class="primary-button full">
+            Proceed to Checkout
+        </button>
+    </div>
+
+</aside>
+
+<div id="checkoutModal" class="modal">
+
+    <form id="checkoutForm" class="checkout-box">
+
+        <button type="button" id="closeCheckout" class="close-button">✕</button>
+
+        <p class="eyebrow">ALMOST THERE</p>
+        <h2>Delivery Details</h2>
+
+        <label>Full Name</label>
+        <input name="name" required maxlength="80" placeholder="Your full name">
+
+        <label>Mobile Number</label>
+        <input name="mobile" required maxlength="18"
+               placeholder="+91 9876543210">
+
+        <label>Email Address</label>
+        <input name="email" type="email" required maxlength="120"
+               placeholder="your@email.com">
+
+        <label>Delivery Address</label>
+        <textarea name="address" required maxlength="500"
+                  placeholder="House number, street, city, state and PIN code"></textarea>
+
+        <p id="checkoutError" class="error"></p>
+
+        <button id="placeOrder" type="submit" class="primary-button full">
+            Place Order
+        </button>
+
+        <p class="small-note">
+            Your order details will be shared with the merchant.
+        </p>
+
+    </form>
+</div>
+
+<!-- Hidden iframe for Google Apps Script order submission -->
+<iframe name="orderFrame" id="orderFrame" hidden></iframe>
+
+<!-- Hidden HTML form -->
+<form id="orderTransport"
+      method="POST"
+      target="orderFrame"
+      hidden>
+
+    <input type="hidden" name="payload" id="orderPayload">
+
+</form>
+
+<div id="successModal" class="modal">
+
+    <div class="checkout-box success-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Thank You for Shopping!</h2>
+
+        <p>Your order request has been received.</p>
+
+        <p>Order ID: <strong id="successOrderId"></strong></p>
+
+        <p id="emailStatus" class="small-note"></p>
+
+        <a id="whatsappLink" class="primary-button full"
+           href="#" target="_blank" rel="noopener">
+            <span>Continue to WhatsApp</span>
+        </a>
+
+        <button id="successClose" class="secondary-button full">
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+<footer id="footer">
+    <h2>PREMIUM<span>STORE.</span></h2>
+    <p>Quality products. Better experiences.</p>
+    <p>© 2026 Premium Store. All rights reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
