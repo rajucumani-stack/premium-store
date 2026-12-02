@@ -434,36 +434,33 @@ $("checkoutForm").addEventListener("submit", event => {
 });
 
 
+
 /* RECEIVE APPS SCRIPT RESPONSE */
 
 window.addEventListener("message", event => {
 
-  const iframe = $("orderFrame");
-
-  console.log("Order response received:", event.origin, event.data);
-   
-   if (event.source !== iframe.contentWindow) return;
+  console.log("Order response:", event.origin, event.data);
 
   if (!event.data ||
       event.data.type !== "STORE_ORDER_RESULT") return;
 
   const result = event.data.data;
 
+  if (!result || typeof result.success !== "boolean") return;
+
   $("placeOrder").disabled = false;
   $("placeOrder").textContent = "Place Order";
 
   if (!result.success) {
-
     $("checkoutError").textContent =
       result.error || "Order submission failed.";
-
     return;
-
   }
 
   showOrderSuccess(result);
 
 });
+
 
 
 /* SUCCESS + WHATSAPP */
