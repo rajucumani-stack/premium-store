@@ -5,8 +5,8 @@
 
 /* CONFIGURATION */
 
-const API_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL";
-const MERCHANT_WHATSAPP = "91XXXXXXXXXX";
+const API_URL = "https://script.google.com/macros/s/AKfycbx9y4uL-91R1-BdI7lgY_Kr7uMVxL6O_kQNmFpe_FX3vpGtYGTCOF2lmuyqAl7jmf-Kag/exec";
+const MERCHANT_WHATSAPP = "918920199743";
 
 let products = [];
 let cart = [];
