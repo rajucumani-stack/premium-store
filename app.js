@@ -570,14 +570,10 @@ zoomModal.className = "image-zoom-modal";
 zoomModal.innerHTML = `
   <button class="zoom-close" aria-label="Close image">&times;</button>
 
-  <button class="zoom-prev" aria-label="Previous image">&#10094;</button>
-
   <div class="zoom-content">
     <img id="zoomedProductImage" src="" alt="">
     <h3 id="zoomedProductName"></h3>
   </div>
-
-  <button class="zoom-next" aria-label="Next image">&#10095;</button>
 `;
 
 document.body.appendChild(zoomModal);
@@ -598,8 +594,10 @@ function openProductZoom(index) {
 
   if (!images.length) return;
 
-  currentZoomIndex =
-    (index + images.length) % images.length;
+  currentZoomIndex = Math.max(
+    0,
+    Math.min(index, images.length - 1)
+  );
 
   const image = images[currentZoomIndex];
 
