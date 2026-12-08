@@ -555,3 +555,133 @@ $("successClose").onclick = () => {
 /* START APPLICATION */
 
 loadProducts();
+
+
+/* =========================================
+   PRODUCT IMAGE ZOOM
+========================================= */
+
+// Create zoom popup
+const zoomModal = document.createElement("div");
+
+zoomModal.id = "imageZoomModal";
+zoomModal.className = "image-zoom-modal";
+
+zoomModal.innerHTML = `
+  <button class="zoom-close" aria-label="Close image">&times;</button>
+
+  <button class="zoom-prev" aria-label="Previous image">&#10094;</button>
+
+  <div class="zoom-content">
+    <img id="zoomedProductImage" src="" alt="">
+    <h3 id="zoomedProductName"></h3>
+  </div>
+
+  <button class="zoom-next" aria-label="Next image">&#10095;</button>
+`;
+
+document.body.appendChild(zoomModal);
+
+let currentZoomIndex = 0;
+
+// Get currently visible product images
+function getZoomImages() {
+  return [...document.querySelectorAll(
+    ".zoom-product-image"
+  )];
+}
+
+// Open zoom
+function openProductZoom(index) {
+
+  const images = getZoomImages();
+
+  if (!images.length) return;
+
+  currentZoomIndex =
+    (index + images.length) % images.length;
+
+  const image = images[currentZoomIndex];
+
+  $("zoomedProductImage").src =
+    image.dataset.zoomImage;
+
+  $("zoomedProductImage").alt =
+    image.dataset.zoomName;
+
+  $("zoomedProductName").textContent =
+    image.dataset.zoomName;
+
+  zoomModal.classList.add("active");
+
+  document.body.style.overflow = "hidden";
+}
+
+// Close zoom
+function closeProductZoom() {
+
+  zoomModal.classList.remove("active");
+
+  document.body.style.overflow = "";
+
+}
+
+// Product image click
+$("productsGrid").addEventListener("click", event => {
+
+  const image = event.target.closest(".zoom-product-image");
+
+  if (!image) return;
+
+  const images = getZoomImages();
+
+  const index = images.indexOf(image);
+
+  openProductZoom(index);
+
+});
+
+// Close button
+zoomModal.querySelector(".zoom-close")
+  .addEventListener("click", closeProductZoom);
+
+// Previous image
+zoomModal.querySelector(".zoom-prev")
+  .addEventListener("click", () => {
+    openProductZoom(currentZoomIndex - 1);
+  });
+
+// Next image
+zoomModal.querySelector(".zoom-next")
+  .addEventListener("click", () => {
+    openProductZoom(currentZoomIndex + 1);
+  });
+
+// Close when clicking outside image
+zoomModal.addEventListener("click", event => {
+
+  if (event.target === zoomModal) {
+    closeProductZoom();
+  }
+
+});
+
+// Keyboard controls
+document.addEventListener("keydown", event => {
+
+  if (!zoomModal.classList.contains("active")) return;
+
+  if (event.key === "Escape") {
+    closeProductZoom();
+  }
+
+  if (event.key === "ArrowRight") {
+    openProductZoom(currentZoomIndex + 1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    openProductZoom(currentZoomIndex - 1);
+  }
+
+});
+
