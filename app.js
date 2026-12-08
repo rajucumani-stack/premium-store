@@ -154,10 +154,13 @@ function renderProducts() {
           }
 
           <img
-            src="${escapeHTML(product.image)}"
-            alt="${escapeHTML(product.name)}"
-            loading="lazy"
-          >
+             src="${escapeHTML(product.image)}"
+             alt="${escapeHTML(product.name)}"
+             loading="lazy"
+             class="zoom-product-image"
+             data-zoom-image="${escapeHTML(product.image)}"
+             data-zoom-name="${escapeHTML(product.name)}"
+           >
 
         </div>
 
